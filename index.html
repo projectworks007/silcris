@@ -1025,20 +1025,23 @@
   /* Kártya-ikonok. A KORÁBBIAK azért buktak, mert (1) primitív rajzok voltak és
      (2) az ábrázolt eszköz nem felelt meg a szövegnek. Ezek nagyítva lettek
      megítélve: szem+szemöldök / fogyó pigmentfolt fénnyel / sminkecset. */
-  #szolgaltatasok .szolg-nev{display:block;margin-bottom:16px;} /* levegő a főcím alatt */
+  #szolgaltatasok .szolg-nev{display:block;margin-bottom:18px;} /* levegő a főcím alatt */
   .szolg-ikon{
     display:block;width:40px;height:40px;color:var(--gold-deep);
     margin-bottom:12px;
   }
-  /* alszolgáltatás-fejléc a Sminktetoválás alatt (kettőspont helyett külön sorban) */
-  /* Az alcím ugyanazzal a betűvel ÉS ugyanolyan vastagsággal, mint az alatta lévő
-     leírás – a megkülönböztetést csak a SÖTÉTEBB szín adja. */
-  .szolg-desc .alcim{
-    display:block;margin-top:14px;
-    font-family:'Jost',sans-serif;font-weight:400;font-size:16px;
-    color:var(--ink);letter-spacing:.02em;line-height:1.4;
-  }
-  .szolg-desc .alcim:first-child{margin-top:0;}
+  /* Kártya-tartalom: MIND A NÉGY kártya ugyanaz a szerkezet (2026-12-08, János:
+     a vegyes alcímes/folyószöveges kártyák „össze-vissza” hatottak). Arany verzál
+     alcím (mint az árlista kategóriasávjai) + egy sor leírás, köztük hajszálvonal. */
+  #szolgaltatasok .szolg-nev span{display:block;}
+  .szp{list-style:none;margin:0;padding:0;}
+  .szp li{padding:12px 0;border-top:1px solid rgba(169,132,63,.22);}
+  .szp li:first-child{border-top:none;padding-top:0;}
+  .szp li:last-child{padding-bottom:0;}
+  .szp-c{display:block;margin-bottom:4px;
+    font-family:'Jost',sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold-deep);line-height:1.4;}
+  .szp-s{display:block;font-size:16px;line-height:1.55;color:var(--cream-dim);}
 
   /* ---------- Galéria: magazin-elrendezés (egy nagy + kisebbek) ---------- */
   .galeria .slot.feature{grid-column:span 2;aspect-ratio:3/2;}
@@ -1453,35 +1456,33 @@
     <div class="szolg-list rev">
       <div class="szolg-item">
         <div class="szolg-nev"><svg class="szolg-ikon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M188.24,67.76a6,6,0,0,1,0,8.48l-16,16a6,6,0,0,1-8.48-8.48l16-16A6,6,0,0,1,188.24,67.76ZM222,72a37.74,37.74,0,0,1-11.13,26.87l-24,24a6,6,0,0,1-3.23,1.67c-52.14,9-138.53,94.84-139.4,95.7a5.81,5.81,0,0,1-1.82,1.25h0A6.12,6.12,0,0,1,40,222a6,6,0,0,1-4.24-10.24h0c1.4-1.41,86.78-87.44,95.69-139.39a6,6,0,0,1,1.67-3.23l24-24A38,38,0,0,1,222,72Zm-12,0a26,26,0,0,0-44.38-18.38L142.93,76.3c-4.14,20.79-18.62,47.61-43.13,79.9,32.29-24.51,59.11-39,79.9-43.13l22.68-22.69A25.79,25.79,0,0,0,210,72Z"/></svg><span>Sminktetoválás</span></div>
-        <div class="szolg-desc">
-          <span class="alcim">Szemöldök</span>
-          Soft Powder
-          <span class="alcim">Szemhéj</span>
-          Szempillatő-sűrítés, tusvonal és ombre tusvonal
-          <span class="alcim">Ajak</span>
-          Teljes satír – dús, egészséges színű ajkak
-        </div>
+        <ul class="szp">
+          <li><span class="szp-c">Szemöldök</span><span class="szp-s">Soft Powder</span></li>
+          <li><span class="szp-c">Szemhéj</span><span class="szp-s">Szempillatő-sűrítés, tusvonal és ombre tusvonal</span></li>
+          <li><span class="szp-c">Ajak</span><span class="szp-s">Teljes satír – dús, egészséges színű ajkak</span></li>
+        </ul>
       </div>
       <div class="szolg-item">
         <div class="szolg-nev"><svg class="szolg-ikon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></svg><span>Lézeres eltávolítás</span></div>
-        <p class="szolg-desc">Segítek megszabadulni a megfakult vagy elszíneződött régi
-           tetoválástól – biztonságos lézerrel halványítjuk vagy távolítjuk el, hogy tiszta
-           lappal indulhassunk. Az alkalmak számát a konzultáción egyeztetjük.</p>
+        <ul class="szp">
+          <li><span class="szp-c">Sminktetoválás</span><span class="szp-s">Megfakult vagy elszíneződött régi munka halványítása, eltávolítása</span></li>
+          <li><span class="szp-c">Testtetoválás</span><span class="szp-s">A tetoválás méretétől függően – az alkalmak számát a konzultáción egyeztetjük</span></li>
+        </ul>
       </div>
       <div class="szolg-item">
         <div class="szolg-nev"><svg class="szolg-ikon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,26c-20.8,0-44.11,11.41-69.3,33.9C136.62,76.06,121,94.9,110.3,109A58,58,0,0,0,34,164c0,32.07-20.43,46.39-21.35,47A6,6,0,0,0,16,222H92a58,58,0,0,0,55-76.3c14.08-10.67,32.92-26.32,49.08-44.4C218.59,76.11,230,52.8,230,32A6,6,0,0,0,224,26ZM92,210H30.65C37.92,200.85,46,185.78,46,164a46,46,0,1,1,46,46Zm29.49-95.91c3.6-4.67,7.88-10,12.71-15.69a78.17,78.17,0,0,1,23.4,23.4c-5.67,4.83-11,9.11-15.69,12.71A58.38,58.38,0,0,0,121.49,114.09Zm45.2-.3a90.24,90.24,0,0,0-24.48-24.48C163.05,66.46,191,42,217.56,38.44,214,65,189.54,93,166.69,113.79Z"/></svg><span>Smink</span></div>
-        <p class="szolg-desc">Nappali, alkalmi, próba és menyasszonyi smink –
-           a hétköznaptól a legnagyobb napodig, mindig az alkalomra hangolva.</p>
+        <ul class="szp">
+          <li><span class="szp-c">Nappali és alkalmi</span><span class="szp-s">A hétköznaptól az ünnepi alkalomig</span></li>
+          <li><span class="szp-c">Próba és menyasszonyi</span><span class="szp-s">A legszebb napodra – tartós, fotóálló smink</span></li>
+        </ul>
       </div>
       <!-- Csak a kezelések NEVE: hatás-ígéretet Szilvia nem küldött (2026-12-08-i árlista). -->
       <div class="szolg-item">
         <div class="szolg-nev"><svg class="szolg-ikon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M244.1,122.63a13.56,13.56,0,0,0-8.3-6.4,72.62,72.62,0,0,0-24.17-2c4.67-20.63,1.62-36.91-1.45-46.4A14.16,14.16,0,0,0,193.7,58.3a84.21,84.21,0,0,0-29.76,13.11,92.6,92.6,0,0,0-27.52-34.6,14,14,0,0,0-16.85,0,92.7,92.7,0,0,0-27.51,34.6A84.16,84.16,0,0,0,62.29,58.3a14.15,14.15,0,0,0-16.47,9.54c-3.07,9.49-6.12,25.77-1.45,46.4a72.62,72.62,0,0,0-24.17,2,13.56,13.56,0,0,0-8.3,6.4,14,14,0,0,0-1.4,10.74C13.81,145.66,24,169,54.92,187.51S113.29,206,128,206s42.12,0,73.06-18.49,41.11-41.85,44.42-54.14A14,14,0,0,0,244.1,122.63ZM168.48,82.9A73.1,73.1,0,0,1,196.22,70a2.2,2.2,0,0,1,2.54,1.5C202.7,83.72,206.57,109,188.17,141a129.75,129.75,0,0,1-28,33.37C167.85,161,174,142.93,174,119.17A116.13,116.13,0,0,0,168.48,82.9ZM57.24,71.53A2.2,2.2,0,0,1,59.78,70,73.1,73.1,0,0,1,87.52,82.9,116.13,116.13,0,0,0,82,119.17c0,23.76,6.15,41.85,13.81,55.17a129.58,129.58,0,0,1-28-33.37C49.43,109,53.3,83.72,57.24,71.53ZM61.08,177.2c-27.3-16.31-36.15-36.42-39-47a2.08,2.08,0,0,1,.21-1.61,1.71,1.71,0,0,1,1-.8A62.16,62.16,0,0,1,48,126.72,126.25,126.25,0,0,0,57.43,147a141,141,0,0,0,41,44.72A114.83,114.83,0,0,1,61.08,177.2ZM128,192.86c-8.68-6.2-34-28.2-34-73.69,0-43.36,22.94-65.34,32.8-72.78a2,2,0,0,1,2.4,0c9.86,7.44,32.8,29.42,32.8,72.78C162,164.94,136.81,186.67,128,192.86Zm105.9-62.62c-2.85,10.54-11.7,30.65-39,47a114.83,114.83,0,0,1-37.38,14.47,141,141,0,0,0,41-44.72A126.25,126.25,0,0,0,208,126.72a62.16,62.16,0,0,1,24.73,1.11,1.71,1.71,0,0,1,1,.8A2.08,2.08,0,0,1,233.92,130.24Z"/></svg><span>Arckezelések</span></div>
-        <div class="szolg-desc">
-          <span class="alcim">Karbon peeling</span>
-          Arc, illetve nyak és dekoltázs – alkalmanként vagy 4 alkalmas bérletben
-          <span class="alcim">Mikrotűs mezoterápia</span>
-          Hidratáló, revitalizáló · anti-aging, feszesítő · akné utáni hegek javítása
-        </div>
+        <ul class="szp">
+          <li><span class="szp-c">Karbon peeling</span><span class="szp-s">Arc, illetve nyak és dekoltázs – alkalmanként vagy 4 alkalmas bérletben</span></li>
+          <li><span class="szp-c">Mikrotűs mezoterápia</span><span class="szp-s">Teljes arc – hidratáló, anti-aging vagy akné utáni hegeket javító kezelés</span></li>
+        </ul>
       </div>
     </div>
 
